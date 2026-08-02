@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Kustomisasi Tema Warna */
+@theme {
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-surface-700: #1f293d;
+  --color-surface-800: #121826;
+  --color-surface-900: #0b0f19;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}

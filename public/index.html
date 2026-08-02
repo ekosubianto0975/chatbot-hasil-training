@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Studio Workspace</title>
+
+    <!-- Panggil File CSS Tailwind Lokal (Hasil Build CLI) -->
+    <link rel="stylesheet" href="./css/style.css" />
+
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body
+    class="bg-surface-900 text-gray-100 h-full flex flex-col font-sans antialiased"
+  >
+    <!-- Header Workspace -->
+    <header
+      class="bg-surface-800 border-b border-gray-800/80 sticky top-0 z-50 px-6 py-3.5 flex items-center justify-between shadow-lg"
+    >
+      <div class="flex items-center space-x-3.5">
+        <div
+          class="h-10 w-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20"
+        >
+          <i class="fa-solid fa-sparkles text-lg"></i>
+        </div>
+        <div>
+          <h1
+            class="font-bold text-base tracking-wide text-gray-100 flex items-center gap-2"
+          >
+            CHAT BOT SEDERHANA
+            <span
+              class="text-[10px] font-semibold bg-brand-500/10 text-brand-500 px-2 py-0.5 rounded-full border border-brand-500/20"
+              >v2.0</span
+            >
+          </h1>
+          <p
+            class="text-xs text-emerald-400 flex items-center gap-1.5 font-medium"
+          >
+            <span
+              class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"
+            ></span>
+            Server Connected
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Chat Area -->
+    <main
+      id="chat-box"
+      class="flex-1 overflow-y-auto px-4 py-6 md:px-8 space-y-6 max-w-4xl w-full mx-auto"
+    >
+      <!-- Welcome Bubble -->
+      <div class="flex items-start gap-3.5">
+        <div
+          class="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-brand-600 flex items-center justify-center text-white font-bold text-xs shadow-md flex-shrink-0"
+        >
+          AI
+        </div>
+        <div
+          class="bg-surface-800 border border-gray-800/80 p-4 rounded-2xl rounded-tl-sm max-w-xl shadow-xl space-y-2"
+        >
+          <p class="text-sm leading-relaxed text-gray-200">
+            Selamat datang! Saya adalah asisten cerdas yang siap membantu Anda.
+            Silakan ketik pertanyaan, unggah gambar, dokumen, atau rekaman
+            suara.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Input Container -->
+    <footer class="bg-surface-900 border-t border-gray-800/60 p-4 md:p-6">
+      <div class="max-w-4xl mx-auto space-y-3">
+        <!-- Attachment Badge Preview -->
+        <div
+          id="attachment-preview"
+          class="hidden items-center gap-2.5 bg-surface-800 border border-gray-700/80 px-3 py-2 rounded-xl text-xs w-max shadow-lg"
+        >
+          <div class="p-1.5 rounded-lg bg-surface-700 text-brand-500">
+            <i id="attachment-icon" class="fa-solid fa-paperclip"></i>
+          </div>
+          <span
+            id="attachment-name"
+            class="max-w-xs truncate text-gray-200 font-medium"
+            >file.png</span
+          >
+          <button
+            type="button"
+            onclick="clearAttachment()"
+            class="text-gray-400 hover:text-red-400 transition ml-1 p-1"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Main Input Box -->
+        <form
+          id="chat-form"
+          class="bg-surface-800 border border-gray-700/70 rounded-2xl p-2 focus-within:border-brand-500/80 focus-within:ring-2 focus-within:ring-brand-500/20 transition-all shadow-2xl flex items-end gap-2"
+        >
+          <input
+            type="file"
+            id="file-input"
+            class="hidden"
+            onchange="handleFileSelect(event)"
+          />
+
+          <!-- Action Buttons -->
+          <div class="flex items-center gap-1 pl-1 pb-1">
+            <button
+              type="button"
+              onclick="document.getElementById('file-input').click()"
+              class="p-2 text-gray-400 hover:text-brand-500 hover:bg-surface-700 rounded-xl transition-all"
+              title="Lampirkan Gambar/Dokumen"
+            >
+              <i class="fa-solid fa-paperclip text-base"></i>
+            </button>
+
+            <button
+              type="button"
+              id="record-btn"
+              onclick="toggleRecording()"
+              class="p-2 text-gray-400 hover:text-rose-500 hover:bg-surface-700 rounded-xl transition-all"
+              title="Rekam Voice Note"
+            >
+              <i id="record-icon" class="fa-solid fa-microphone text-base"></i>
+            </button>
+          </div>
+
+          <!-- Textarea -->
+          <textarea
+            id="user-input"
+            rows="1"
+            placeholder="Ketik pesan atau lampirkan berkas..."
+            class="flex-1 bg-transparent text-gray-100 placeholder-gray-500 focus:outline-none resize-none px-2 py-2 text-sm md:text-base max-h-36 leading-relaxed"
+            onkeydown="handleKeyPress(event)"
+          ></textarea>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="bg-brand-600 hover:bg-brand-500 text-white p-2.5 rounded-xl transition-all shadow-md shadow-brand-600/30 active:scale-95 flex items-center justify-center flex-shrink-0 mb-0.5"
+          >
+            <i class="fa-solid fa-arrow-up text-base"></i>
+          </button>
+        </form>
+
+        <p class="text-[11px] text-center text-gray-500 tracking-wide">
+          Powered by Gemini API • Mendukung Teks, Foto, Audio, & Berkas
+        </p>
+      </div>
+    </footer>
+
+    <!-- Script Frontend Logic -->
+    <script>
+      const chatBox = document.getElementById("chat-box");
+      const chatForm = document.getElementById("chat-form");
+      const userInput = document.getElementById("user-input");
+      const fileInput = document.getElementById("file-input");
+      const attachmentPreview = document.getElementById("attachment-preview");
+      const attachmentName = document.getElementById("attachment-name");
+      const attachmentIcon = document.getElementById("attachment-icon");
+
+      let selectedFile = null;
+      let mediaRecorder = null;
+      let audioChunks = [];
+      let isRecording = false;
+
+      userInput.addEventListener("input", function () {
+        this.style.height = "auto";
+        this.style.height = this.scrollHeight + "px";
+      });
+
+      function handleKeyPress(e) {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          chatForm.dispatchEvent(new Event("submit"));
+        }
+      }
+
+      function handleFileSelect(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        selectedFile = file;
+        attachmentName.textContent = file.name;
+        attachmentPreview.classList.remove("hidden");
+        attachmentPreview.classList.add("flex");
+
+        if (file.type.startsWith("image/")) {
+          attachmentIcon.className = "fa-solid fa-image text-blue-400";
+        } else if (file.type.startsWith("audio/")) {
+          attachmentIcon.className = "fa-solid fa-file-audio text-emerald-400";
+        } else {
+          attachmentIcon.className = "fa-solid fa-file-pdf text-amber-400";
+        }
+      }
+
+      function clearAttachment() {
+        selectedFile = null;
+        fileInput.value = "";
+        attachmentPreview.classList.add("hidden");
+        attachmentPreview.classList.remove("flex");
+      }
+
+      async function toggleRecording() {
+        const recordIcon = document.getElementById("record-icon");
+
+        if (!isRecording) {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+              audio: true,
+            });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            mediaRecorder.ondataavailable = (event) =>
+              audioChunks.push(event.data);
+            mediaRecorder.onstop = () => {
+              const audioBlob = new Blob(audioChunks, { type: "audio/mp3" });
+              selectedFile = new File([audioBlob], `voice-${Date.now()}.mp3`, {
+                type: "audio/mp3",
+              });
+              attachmentName.textContent = selectedFile.name;
+              attachmentIcon.className = "fa-solid fa-microphone text-rose-500";
+              attachmentPreview.classList.remove("hidden");
+              attachmentPreview.classList.add("flex");
+            };
+
+            mediaRecorder.start();
+            isRecording = true;
+            recordIcon.className =
+              "fa-solid fa-stop text-rose-500 animate-pulse";
+          } catch (err) {
+            alert("Mikrofon tidak diizinkan.");
+          }
+        } else {
+          mediaRecorder.stop();
+          isRecording = false;
+          recordIcon.className = "fa-solid fa-microphone text-base";
+        }
+      }
+
+      function appendMessage(sender, text, attachment = null) {
+        const isUser = sender === "user";
+        const wrapper = document.createElement("div");
+        wrapper.className = `flex items-start gap-3.5 ${isUser ? "flex-row-reverse" : ""}`;
+
+        const avatar = document.createElement("div");
+        avatar.className = `h-9 w-9 rounded-xl flex items-center justify-center font-bold text-xs shadow-md flex-shrink-0 ${
+          isUser
+            ? "bg-brand-600 text-white"
+            : "bg-gradient-to-br from-indigo-500 to-brand-600 text-white"
+        }`;
+        avatar.textContent = isUser ? "YOU" : "AI";
+
+        const bubble = document.createElement("div");
+        bubble.className = `p-4 rounded-2xl max-w-xl shadow-xl text-sm leading-relaxed ${
+          isUser
+            ? "bg-brand-600 text-white rounded-tr-sm"
+            : "bg-surface-800 text-gray-200 border border-gray-800/80 rounded-tl-sm"
+        }`;
+
+        if (attachment) {
+          const attachBox = document.createElement("div");
+          attachBox.className =
+            "mb-3 pb-2 border-b border-white/20 text-xs flex items-center gap-2";
+
+          if (attachment.type.startsWith("image/")) {
+            const img = document.createElement("img");
+            img.src = URL.createObjectURL(attachment);
+            img.className = "max-h-52 rounded-lg my-1 shadow-md object-cover";
+            attachBox.appendChild(img);
+          } else {
+            attachBox.innerHTML = `<i class="fa-solid fa-paperclip"></i> <span>${attachment.name}</span>`;
+          }
+          bubble.appendChild(attachBox);
+        }
+
+        const textNode = document.createElement("div");
+        textNode.className = "whitespace-pre-wrap";
+        textNode.textContent = text;
+        bubble.appendChild(textNode);
+
+        wrapper.appendChild(avatar);
+        wrapper.appendChild(bubble);
+        chatBox.appendChild(wrapper);
+
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function showTypingIndicator() {
+        const id = "typing-" + Date.now();
+        const wrapper = document.createElement("div");
+        wrapper.id = id;
+        wrapper.className = "flex items-start gap-3.5";
+        wrapper.innerHTML = `
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-indigo-500 to-brand-600 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">AI</div>
+        <div class="bg-surface-800 border border-gray-800/80 px-4 py-3 rounded-2xl rounded-tl-sm shadow-xl text-gray-400 text-xs flex items-center gap-2">
+          <span>Sedang memproses</span>
+          <span class="flex gap-1">
+            <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce"></span>
+            <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+          </span>
+        </div>
+      `;
+        chatBox.appendChild(wrapper);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return id;
+      }
+
+      function removeTypingIndicator(id) {
+        const el = document.getElementById(id);
+        if (el) el.remove();
+      }
+
+      chatForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const messageText = userInput.value.trim();
+        if (!messageText && !selectedFile) return;
+
+        const currentFile = selectedFile;
+        appendMessage("user", messageText, currentFile);
+
+        userInput.value = "";
+        userInput.style.height = "auto";
+        clearAttachment();
+
+        const loadingId = showTypingIndicator();
+
+        try {
+          let response;
+          if (currentFile) {
+            const formData = new FormData();
+            formData.append("message", messageText);
+            formData.append("file", currentFile);
+
+            response = await fetch("/api/chat", {
+              method: "POST",
+              body: formData,
+            });
+          } else {
+            response = await fetch("/api/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: messageText }),
+            });
+          }
+
+          const data = await response.json();
+          removeTypingIndicator(loadingId);
+
+          if (data.success || data.reply) {
+            appendMessage("ai", data.reply);
+          } else {
+            appendMessage(
+              "ai",
+              `⚠️ Status: ${data.message || "Gagal merespon"}`,
+            );
+          }
+        } catch (err) {
+          removeTypingIndicator(loadingId);
+          appendMessage("ai", `❌ Server Error: ${err.message}`);
+        }
+      });
+    </script>
+  </body>
+</html>
